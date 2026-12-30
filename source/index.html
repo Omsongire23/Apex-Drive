@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#101822">
+  <title>Apex Drive • Open World</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 42'%3E%3Cpath fill='%23ffcb23' d='M0 38L30 2H40L48 38H19L26 29H35L32 16L13 38Z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <canvas id="game" aria-label="Apex Drive 3D driving game"></canvas>
+  <main id="hud">
+    <div class="vignette"></div>
+    <div class="brand">
+      <div class="logo">
+        <svg viewBox="0 0 56 40" fill="currentColor"><path d="M0 37 30 3H40L10 37H0ZM15 37 43 5 54 37H30L37 29H41L39 22 25 37Z"/></svg>
+        <b>APEX<i>DRIVE</i></b>
+      </div>
+      <div class="mode"><span></span><strong id="mode">FREE ROAM</strong></div>
+    </div>
+    <nav aria-label="Game controls">
+      <button id="events" class="shortcut" title="Events (T)" aria-label="Events"></button>
+      <button id="garage" class="shortcut" title="Garage (G)" aria-label="Garage"></button>
+      <button id="cam" aria-label="Change camera" title="Camera (C)"></button>
+      <button id="sound" aria-label="Enable sound" title="Sound (V)"></button>
+      <button id="settings" aria-label="Settings" title="Settings"></button>
+      <button id="pause" aria-label="Pause" title="Pause (Esc)"></button>
+    </nav>
+    <button id="radar" aria-label="Open world map and time trials" title="Map and time trials (M)">
+      <span class="minimap"><canvas id="mini" width="440" height="440"></canvas></span>
+      <span class="location"><span id="pin"></span><strong id="zone">Sunset Coast</strong><kbd>M</kbd></span>
+    </button>
+    <div id="dash">
+      <div class="dial">
+        <svg id="tach" viewBox="0 0 220 195" aria-hidden="true"></svg>
+        <div id="gear">N</div>
+        <div id="speed"><span>00</span>0</div>
+        <div id="unit">KM/H</div>
+      </div>
+      <div class="nitro"><svg viewBox="0 0 16 24"><path d="M10 0 0 14h6L4 24l12-15H9Z"/></svg><div><span id="tank"></span></div></div>
+    </div>
+    <div id="hints">
+      <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>Drive</span>
+      <span><kbd>Space</kbd>Drift</span><span><kbd>Shift</kbd>Boost</span><span><kbd>R</kbd>Reset</span>
+    </div>
+    <div id="touch">
+      <div class="steering"><button data-key="KeyA" aria-label="Turn left"></button><button data-key="KeyD" aria-label="Turn right"></button></div>
+      <div class="pedals"><button data-key="KeyS" aria-label="Brake and reverse"></button><button data-key="KeyW" aria-label="Accelerate"></button></div>
+      <button data-key="Space" class="drift">DRIFT</button><button class="boost" data-key="ShiftLeft">BOOST</button>
+    </div>
+    <div id="objective" hidden></div>
+    <div id="navigation" hidden></div>
+    <div id="notice" role="status"></div>
+    <div id="fps" hidden></div>
+  </main>
+  <dialog id="panel" aria-labelledby="panelTitle"></dialog>
+  <div id="loading"><div class="logo"><b>APEX<i>DRIVE</i></b></div><div id="loadstatus">Loading Sunset Coast</div><div class="progress"></div><button hidden id="retry">Try again</button></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
